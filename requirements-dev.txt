@@ -1,0 +1,10 @@
+# requirements-dev.txt
+-r requirements.txt  # Include production dependencies
+
+# Development-only dependencies
+pytest
+black
+isort
+flake8
+pep8-naming
+pre-commit
