@@ -1,20 +1,10 @@
 repos:
-  - repo: https://github.com/PyCQA/isort
-    rev: 5.13.2  # Use the latest stable version or pin a specific version
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.9.6
     hooks:
-      - id: isort
-        language_version: python
-
-  - repo: https://github.com/psf/black
-    rev: 24.10.0  # Use the latest stable version or pin a specific version
-    hooks:
-      - id: black
-        language_version: python  # This ensures black runs with the correct Python version
-
-  - repo: https://github.com/pycqa/flake8
-    rev: 7.1.0  # Pin the version you need
-    hooks:
-      - id: flake8
-        additional_dependencies: [pep8-naming==0.14.1]  # Example of additional dependencies
-        args: ["--max-line-length=79"]  # Customize flake8 configuration
-        language_version: python
+      # Run the linter.
+      - id: ruff
+        args: [ --fix ]
+      # Run the formatter.
+      - id: ruff-format
